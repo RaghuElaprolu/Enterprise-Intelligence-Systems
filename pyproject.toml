@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enterprise-sap-intelligence-agent"
+version = "0.1.0"
+description = "RAG-grounded, MCP-enabled Text-to-SQL evaluation and observability demo for SAP-style schemas"
+requires-python = ">=3.11"
+dependencies = [
+  "chromadb>=0.5.0",
+  "sentence-transformers>=3.0.0",
+  "mcp>=1.2.0",
+  "sqlglot>=25.0.0",
+  "opentelemetry-api>=1.27.0",
+  "opentelemetry-sdk>=1.27.0",
+  "python-dotenv>=1.0.0"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "ruff>=0.6.0"]
+anthropic = ["anthropic>=0.34.0"]
+
+[project.scripts]
+sap-agent-mcp = "sap_agent.mcp_server:main"
+sap-agent-eval = "sap_agent.evaluation:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

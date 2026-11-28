@@ -1,0 +1,65 @@
+[
+  {
+    "id": "G001",
+    "question": "List customer names and countries for all customers.",
+    "fixture_sql": "SELECT NAME1, LAND1 FROM KNA1 ORDER BY KUNNR",
+    "expected_sql": "SELECT NAME1, LAND1 FROM KNA1 ORDER BY KUNNR",
+    "expected_rows": [
+      {
+        "NAME1": "Acme Components",
+        "LAND1": "US"
+      },
+      {
+        "NAME1": "Bharat Industrial",
+        "LAND1": "IN"
+      },
+      {
+        "NAME1": "Northwind Parts",
+        "LAND1": "US"
+      }
+    ]
+  },
+  {
+    "id": "G002",
+    "question": "Count sales orders by customer.",
+    "fixture_sql": "SELECT K.KUNNR, K.NAME1, COUNT(DISTINCT V.VBELN) AS ORDER_COUNT FROM KNA1 K JOIN VBAK V ON K.KUNNR = V.KUNNR GROUP BY K.KUNNR, K.NAME1 ORDER BY K.KUNNR",
+    "expected_sql": "SELECT K.KUNNR, K.NAME1, COUNT(DISTINCT V.VBELN) AS ORDER_COUNT FROM KNA1 K JOIN VBAK V ON K.KUNNR = V.KUNNR GROUP BY K.KUNNR, K.NAME1 ORDER BY K.KUNNR",
+    "expected_rows": [
+      {
+        "KUNNR": "C100",
+        "NAME1": "Acme Components",
+        "ORDER_COUNT": 2
+      },
+      {
+        "KUNNR": "C200",
+        "NAME1": "Bharat Industrial",
+        "ORDER_COUNT": 1
+      },
+      {
+        "KUNNR": "C300",
+        "NAME1": "Northwind Parts",
+        "ORDER_COUNT": 1
+      }
+    ]
+  },
+  {
+    "id": "G003",
+    "question": "Show total sales value by customer name.",
+    "fixture_sql": "SELECT K.NAME1, SUM(I.NETWR) AS TOTAL_SALES FROM KNA1 K JOIN VBAK H ON K.KUNNR = H.KUNNR JOIN VBAP I ON H.VBELN = I.VBELN GROUP BY K.KUNNR, K.NAME1 ORDER BY K.KUNNR",
+    "expected_sql": "SELECT K.NAME1, SUM(I.NETWR) AS TOTAL_SALES FROM KNA1 K JOIN VBAK H ON K.KUNNR = H.KUNNR JOIN VBAP I ON H.VBELN = I.VBELN GROUP BY K.KUNNR, K.NAME1 ORDER BY K.KUNNR",
+    "expected_rows": [
+      {
+        "NAME1": "Acme Components",
+        "TOTAL_SALES": 3300.0
+      },
+      {
+        "NAME1": "Bharat Industrial",
+        "TOTAL_SALES": 1200.0
+      },
+      {
+        "NAME1": "Northwind Parts",
+        "TOTAL_SALES": 600.0
+      }
+    ]
+  }
+]
